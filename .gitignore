@@ -1,0 +1,9 @@
+.env
+data/
+*.db
+*.db-*
+__pycache__/
+.pytest_cache/
+.venv/
+*.pem
+evidence/raw/

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Campus Lost &amp; Found Board</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>Campus Lost &amp; Found Board</h1>
+    <p>Shared record for the desk, across every shift.</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Add a report</h2>
+      <form id="add-form" novalidate>
+        <fieldset class="kind">
+          <legend>Kind</legend>
+          <label><input type="radio" name="kind" value="found" checked> Found</label>
+          <label><input type="radio" name="kind" value="lost"> Lost</label>
+        </fieldset>
+        <label>Item <input name="title" placeholder="blue umbrella" maxlength="200"></label>
+        <label>Location <input name="location" placeholder="Library desk" maxlength="200"></label>
+        <label>Date <input name="observed_date" type="date"></label>
+        <button type="submit">Save report</button>
+      </form>
+      <p id="form-message" role="status"></p>
+    </section>
+
+    <section class="card">
+      <div class="table-head">
+        <h2>Listings</h2>
+        <button id="refresh" class="secondary" type="button">Refresh</button>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Kind</th><th>Item</th><th>Location</th><th>Date</th><th>Status</th><th>ID</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p id="empty" hidden>No listings yet.</p>
+    </section>
+  </main>
+
+  <dialog id="confirm-delete">
+    <p>Delete <strong id="delete-title"></strong>? This cannot be undone.</p>
+    <form method="dialog">
+      <button value="cancel" class="secondary">Cancel</button>
+      <button value="confirm" class="danger">Delete</button>
+    </form>
+  </dialog>
+
+  <script src="/app.js"></script>
+</body>
+</html>

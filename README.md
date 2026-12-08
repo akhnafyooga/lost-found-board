@@ -43,8 +43,7 @@ The app is a containerised two-tier web application on **AWS**. It uses **Track 
 | [`docs/design-brief.pdf`](docs/design-brief.pdf) | Original design brief: problem, user role, entity, API contract |
 | [`docs/system-architecture-design.pdf`](docs/system-architecture-design.pdf) | Original system architecture (Track B) |
 | [`docs/TESTING.md`](docs/TESTING.md) | Test plan: every functionality, persistence, security and recovery test with its command and expected result |
-| [`docs/evidence/`](docs/evidence/) | Screenshots and terminal logs from the live deployment (indexed in [Testing evidence](#testing-evidence)) |
-| [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md) | Outline of the demo video |
+| [`docs/evidence/`](docs/evidence/) | 34 screenshots from the live deployment (indexed in [Testing evidence](#testing-evidence)) |
 | [`api/test_app.py`](api/test_app.py) | 19 automated API tests (pytest) |
 | [`scripts/smoke-test.sh`](scripts/smoke-test.sh) | End-to-end test of the live API with curl (10 checks) |
 | [`docker-compose.yml`](docker-compose.yml), [`.env.example`](.env.example) | Deployment configuration (no secrets) |
@@ -58,7 +57,7 @@ The app is a containerised two-tier web application on **AWS**. It uses **Track 
 | **Application Functionality** | 20 | A board where desk attendants can create, view, edit, resolve and delete lost/found listings, backed by a REST API with 5 endpoints | The full create-read-update-delete cycle works in the UI and through the API, with the status codes defined in the design brief (201, 200, 204, 400, 404). Invalid input is rejected by the server, and data persists across refreshes, container recreation and reboots | [API endpoints](#api-endpoints), evidence [B1–B5](#b-functionality), [C1–C3](#c-data-persistence) |
 | **Security & Testing** | 15 | Network allow-list, internal-only API, non-root read-only container, parameterised SQL, safe rendering, security headers, image scanning, no stored credentials. Tested with 19 unit tests, a 10-check smoke test, security tests and 5 failure scenarios | Security is applied at every layer (network, credentials, container, application, HTTP, supply chain) and each control is backed by a test with evidence. Testing covers normal use, bad input, attacks (SQL injection, script injection), data persistence, and crash, restart, reboot and rollback recovery | [Security](#security), [Testing](#testing), [Failure and recovery](#failure-and-recovery), evidence [D](#d-security), [E](#e-failure-and-recovery) |
 | **Documentation** | 10 | This README, a test plan with expected results, an evidence index with 34 screenshots, design documents, and a Git history in Conventional Commits with one branch per change | Someone else can understand, deploy, test and clean up the system from the repository alone. Each claim in the README links to its evidence, and the commit history shows how the project was built step by step | [Documentation](#documentation), [Testing evidence](#testing-evidence), [Cleanup](#cleanup), [commit history](https://github.com/akhnafyooga/lost-found-board/commits/main) |
-| **Demo & Understanding** | 10 | A 3–5 minute video: architecture, live use of the board, AWS Console walkthrough, persistence and crash-recovery demos, and the trade-offs | The video shows the system working live on AWS and explains why it was built this way, including its limits and what would change for production | Demo video (link at the top), [`docs/DEMO-SCRIPT.md`](docs/DEMO-SCRIPT.md) |
+| **Demo & Understanding** | 10 | A 3–5 minute video: architecture, live use of the board, AWS Console walkthrough, persistence and crash-recovery demos, and the trade-offs | The video shows the system working live on AWS and explains why it was built this way, including its limits and what would change for production | Demo video (link at the top) |
 
 ## As-built architecture
 
@@ -100,8 +99,6 @@ The design is in [`docs/system-architecture-design.pdf`](docs/system-architectur
 | IAM instance profile for ECR access | **Temporary lab credentials**, used only while pushing and pulling the image, then deleted | The lab denies `iam:PassRole`, so no role could be attached to the instance |
 | New security group | The instance's existing security group, with its inbound rules replaced by the tester's `/32` | Simpler than moving the instance to a new group; same effect |
 | Docker installed by user data | Docker installed by hand over SSH ([step 5](#5-install-docker-compose-and-the-aws-cli)) | User data only runs on first boot of a new instance |
-
-`scripts/ec2-user-data.sh` is kept for an account that allows launching instances: it bootstraps a fresh Amazon Linux 2023 instance, and with an instance role no credentials are needed at all.
 
 ## AWS services used
 
@@ -154,8 +151,8 @@ curl -s -X PATCH http://<IP>/api/listings/15b70661-… -H 'Content-Type: applica
 ```
 api/                 Flask API (app.py), Dockerfile, requirements, pytest suite
 web/                 nginx.conf and the static board (index.html, app.js, style.css)
-scripts/             smoke-test.sh (live API test), ec2-user-data.sh (fresh-instance bootstrap)
-docs/                Design PDFs, TESTING.md, DEMO-SCRIPT.md, evidence/ (screenshots and logs)
+scripts/             smoke-test.sh (live API test, 10 checks)
+docs/                Design PDFs, TESTING.md, evidence/ (screenshots)
 docker-compose.yml   The two-container stack
 .env.example         API_IMAGE and DATA_DIR. Contains no secrets
 ```
@@ -311,7 +308,7 @@ The full procedure for every test is in [`docs/TESTING.md`](docs/TESTING.md).
 
 ## Testing evidence
 
-All screenshots and logs are from the live deployment on 8 December 2026. The AWS account menu is blacked out in Console screenshots.
+All screenshots are from the live deployment on 8 December 2026. The AWS account menu is blacked out in Console screenshots.
 
 ### A. Deployment
 

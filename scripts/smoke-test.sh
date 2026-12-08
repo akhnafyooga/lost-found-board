@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Exercises every endpoint in the API contract and prints status codes + bodies.
 # Usage:  ./scripts/smoke-test.sh http://<EC2-PUBLIC-IP>
-# Save the output as testing evidence:  ./scripts/smoke-test.sh http://1.2.3.4 | tee evidence/api-smoke-test.txt
 set -u
 BASE="${1:-http://localhost}"
 J='Content-Type: application/json'

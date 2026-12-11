@@ -370,18 +370,3 @@ All screenshots are from the live deployment on 8 December 2026. The AWS account
 | Temporary lab credentials instead of an instance role | The lab blocks attaching IAM roles, so this was the only way to use ECR | Keys exist on the server for a few minutes. They are deleted afterwards, and in a normal account an instance role replaces them |
 | Build on the instance (not CI) | The laptop needs no Docker and no AWS keys | Uses the instance's CPU. A CI pipeline (for example GitHub Actions pushing to ECR) is the next step |
 | Security group limited to the tester `/32` | The brief has no student accounts, so a network allow-list is the access control | Must be updated when the tester's IP changes. Real use needs login and HTTPS |
-
-## Cleanup
-
-Do this after the evidence and the demo video are captured:
-
-1. **Stop the stack** on the instance:
-   ```bash
-   cd ~/lost-found-board && docker compose down
-   sudo rm -rf /data ~/lost-found-board     # only if the data is no longer needed
-   ```
-2. **ECR** → Repositories → `lostfound-api` → **Delete** (type `delete` to confirm). This removes all images.
-3. **Security group**: remove the two `/32` rules, and any `18.206.107.24/29` rule if it is still there.
-4. **EC2** → `MonolithicAppServer` → **Instance state → Stop**. The instance belongs to the lab, so it is stopped, not terminated. If you launched your own instance instead, **Terminate** it, which also deletes its EBS volume.
-5. **EC2 → Snapshots / Volumes**: delete any snapshots or `available` volumes you created.
-6. **Learner Lab** → **End Lab**.

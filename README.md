@@ -15,7 +15,7 @@ The app is a containerised two-tier web application on **AWS**. It uses **Track 
 |---|---|
 | Live app | `http://3.215.180.46/` (only the tester IP is allowed, see [Security](#security)) |
 | Source code | https://github.com/akhnafyooga/lost-found-board |
-| Demo video | *link added after upload* |
+| Demo video | https://youtu.be/9aBAhZVx7KY |
 | Region | `us-east-1` (AWS Academy Learner Lab) |
 
 ## Contents
@@ -57,7 +57,7 @@ The app is a containerised two-tier web application on **AWS**. It uses **Track 
 | **Application Functionality** | 20 | A board where desk attendants can create, view, edit, resolve and delete lost/found listings, backed by a REST API with 5 endpoints | The full create-read-update-delete cycle works in the UI and through the API, with the status codes defined in the design brief (201, 200, 204, 400, 404). Invalid input is rejected by the server, and data persists across refreshes, container recreation and reboots | [API endpoints](#api-endpoints), evidence [B1–B5](#b-functionality), [C1–C3](#c-data-persistence) |
 | **Security & Testing** | 15 | Network allow-list, internal-only API, non-root read-only container, parameterised SQL, safe rendering, security headers, image scanning, no stored credentials. Tested with 19 unit tests, a 10-check smoke test, security tests and 5 failure scenarios | Security is applied at every layer (network, credentials, container, application, HTTP, supply chain) and each control is backed by a test with evidence. Testing covers normal use, bad input, attacks (SQL injection, script injection), data persistence, and crash, restart, reboot and rollback recovery | [Security](#security), [Testing](#testing), [Failure and recovery](#failure-and-recovery), evidence [D](#d-security), [E](#e-failure-and-recovery) |
 | **Documentation** | 10 | This README, a test plan with expected results, an evidence index with 34 screenshots, design documents, and a Git history in Conventional Commits with one branch per change | Someone else can understand, deploy, test and clean up the system from the repository alone. Each claim in the README links to its evidence, and the commit history shows how the project was built step by step | [Documentation](#documentation), [Testing evidence](#testing-evidence), [Cleanup](#cleanup), [commit history](https://github.com/akhnafyooga/lost-found-board/commits/main) |
-| **Demo & Understanding** | 10 | A 3–5 minute video: architecture, live use of the board, AWS Console walkthrough, persistence and crash-recovery demos, and the trade-offs | The video shows the system working live on AWS and explains why it was built this way, including its limits and what would change for production | Demo video (link at the top) |
+| **Demo & Understanding** | 10 | A 3–5 minute video: architecture, live use of the board, AWS Console walkthrough, persistence and crash-recovery demos, and the trade-offs | The video shows the system working live on AWS and explains why it was built this way, including its limits and what would change for production | [Demo video](https://youtu.be/9aBAhZVx7KY) |
 
 ## As-built architecture
 
